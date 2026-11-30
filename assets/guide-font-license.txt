@@ -6,7 +6,7 @@ Package copyright notice: Copyright 2010-2012, Google Corporation
 Source license file: /usr/share/doc/fonts-noto-cjk/copyright
 Upstream: https://github.com/notofonts/noto-cjk
 
-guide-serif.woff2: Noto Serif CJK KR Bold
+guide-serif.woff2: Noto Serif CJK KR Regular
 © 2017-2024 Adobe (http://www.adobe.com/).
 
 guide-sans.woff2: Noto Sans CJK KR Regular
