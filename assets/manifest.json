@@ -1,6 +1,6 @@
 {
   "films": {
-    "starlight": "assets/invitation-starlight-v13.mp4"
+    "starlight": "assets/invitation-starlight-v14.mp4"
   },
   "captions": [
     {
@@ -59,7 +59,7 @@
     },
     {
       "start": 33.1,
-      "end": 43.6,
+      "end": 38.0,
       "kind": "event",
       "lines": [
         "2026 보나 겨울예술제",
@@ -75,7 +75,7 @@
     "source": "사용자 제공 음원",
     "download": "assets/winter-gift.mp3"
   },
-  "version": "v13",
+  "version": "v14",
   "images": {
     "starlight": "assets/starlight-v10.jpg",
     "endingWave": "assets/ending-wave-v11.jpg"
