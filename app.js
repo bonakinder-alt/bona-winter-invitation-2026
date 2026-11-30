@@ -1,11 +1,11 @@
-/* BONA winter invitation v12: one invitation, one user gesture, one continuous MP4.
+/* BONA winter invitation v13: one invitation, one user gesture, one continuous MP4.
    Voice, Winter Gift song and sound effects are mixed into each film. No separate audio.
    Optional manifest overrides: images, films, captions:[{start,end,kind,lines}]. */
 (() => {
   'use strict';
   const DEFAULTS = {
     images:{starlight:'assets/starlight-v10.jpg',endingWave:'assets/ending-wave-v11.jpg'},
-    films:{starlight:'assets/invitation-starlight-v11.mp4'},
+    films:{starlight:'assets/invitation-starlight-v13.mp4'},
     captions:[
       {start:0,end:5.55,kind:'date',lines:['2026년 12월 19일, 토요일']},
       {start:5.55,end:9.0,kind:'body',lines:['보나 친구들의 잠재된','재능과 감성을 깨우는']},
@@ -72,7 +72,7 @@
   function resizeSnow(){const dpr=Math.min(devicePixelRatio||1,2);snowWidth=innerWidth;snowHeight=innerHeight;canvas.width=snowWidth*dpr;canvas.height=snowHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(62,Math.floor(snowWidth/14)+22)},()=>({x:Math.random()*snowWidth,y:Math.random()*snowHeight,r:.6+Math.random()*1.5,speed:8+Math.random()*16,phase:Math.random()*6.28}));}
   function snow(t){requestAnimationFrame(snow);const delta=Math.min((t-lastFrame)/1000,.05);lastFrame=t;if(!current||document.hidden||reduceMotion.matches)return;ctx.clearRect(0,0,snowWidth,snowHeight);ctx.fillStyle='#fff2d9';for(const f of flakes){f.y+=f.speed*delta;f.x+=Math.sin(t/2400+f.phase)*5*delta;if(f.y>snowHeight+4){f.y=-4;f.x=Math.random()*snowWidth;}ctx.globalAlpha=.2+f.r*.18;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
   addEventListener('resize',resizeSnow);resizeSnow();requestAnimationFrame(snow);
-  fetch('assets/manifest.json?v=12').then(r=>r.ok?r.json():null).then(manifest=>{if(!manifest)return;const validCaptions=Array.isArray(manifest.captions)&&manifest.captions.length&&manifest.captions.every(c=>Number.isFinite(c.start)&&(Array.isArray(c.lines)||typeof c.text==='string'));assets={...DEFAULTS,images:{starlight:manifest.images?.starlight||DEFAULTS.images.starlight,endingWave:manifest.images?.endingWave||DEFAULTS.images.endingWave},films:{starlight:manifest.films?.starlight||DEFAULTS.films.starlight},captions:validCaptions?manifest.captions:DEFAULTS.captions};captionIndex=-1;if(current){if(!hasStarted&&phase==='idle'){setStill(current);els.video.poster=assets.images[current];els.video.src=assets.films[current];}updateTimeline(phase==='ended');}}).catch(()=>{});
+  fetch('assets/manifest.json?v=13').then(r=>r.ok?r.json():null).then(manifest=>{if(!manifest)return;const validCaptions=Array.isArray(manifest.captions)&&manifest.captions.length&&manifest.captions.every(c=>Number.isFinite(c.start)&&(Array.isArray(c.lines)||typeof c.text==='string'));assets={...DEFAULTS,images:{starlight:manifest.images?.starlight||DEFAULTS.images.starlight,endingWave:manifest.images?.endingWave||DEFAULTS.images.endingWave},films:{starlight:manifest.films?.starlight||DEFAULTS.films.starlight},captions:validCaptions?manifest.captions:DEFAULTS.captions};captionIndex=-1;if(current){if(!hasStarted&&phase==='idle'){setStill(current);els.video.poster=assets.images[current];els.video.src=assets.films[current];}updateTimeline(phase==='ended');}}).catch(()=>{});
   showInvitation();
   window.BonaInvitation={get state(){return {scene:current,phase,muted,hasStarted,currentTime:els.video.currentTime,duration:duration()};},get assets(){return assets;}};
 })();
