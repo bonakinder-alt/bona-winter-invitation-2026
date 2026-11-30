@@ -1,8 +1,5 @@
 {
   "films": {
-    "mailbox": "assets/invitation-mailbox-v11.mp4",
-    "globe": "assets/invitation-globe-v11.mp4",
-    "book": "assets/invitation-book-v11.mp4",
     "starlight": "assets/invitation-starlight-v11.mp4"
   },
   "captions": [
@@ -77,19 +74,13 @@
     "mix": "큐코 목소리와 효과음 유지, 대사 구간 음악 감쇠, 마지막 페이드아웃",
     "source": "사용자 제공 음원"
   },
-  "version": "v11",
-  "new_concept": {
-    "key": "starlight",
-    "title": "별빛이 여는 무대",
-    "story": "겨울 숲의 빛이 모여 아이들의 무대를 엽니다."
-  },
+  "version": "v12",
   "images": {
-    "mailbox": "assets/mailbox.jpg",
-    "globe": "assets/globe.jpg",
-    "book": "assets/book.jpg",
     "starlight": "assets/starlight-v10.jpg",
-    "starlightEnding": "assets/starlight-ending-v10.jpg",
-    "theatre": "assets/theatre.jpg",
     "endingWave": "assets/ending-wave-v11.jpg"
+  },
+  "current_invitation": {
+    "key": "starlight",
+    "title": "별빛이 여는 무대"
   }
 }

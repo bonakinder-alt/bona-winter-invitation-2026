@@ -4,17 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#07152e">
-  <meta name="description" content="큐코가 전하는 보나 겨울예술제의 마법 초대장. 우편함, 스노우볼, 마법책, 별빛 무대 네 가지 시안을 만나보세요.">
+  <meta name="description" content="별빛이 여는 무대, 큐코가 전하는 보나 겨울예술제 초대장. 처음 한 번 누르면 목소리와 음악이 함께 이어집니다.">
   <meta name="robots" content="noindex,nofollow">
   <title>큐코의 마법 초대장 · 보나유치원</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="i-star" viewBox="0 0 32 32"><path d="m16 2 4.3 8.8 9.7 1.4-7 6.8 1.7 9.6-8.7-4.5-8.7 4.5L9 19l-7-6.8 9.7-1.4Z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></symbol>
     <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4ZM17 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
     <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4ZM17 9l5 6m0-6-5 6"/></symbol>
@@ -26,36 +25,7 @@
     <symbol id="i-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2ZM12 8v6m0 3v1"/></symbol>
   </defs></svg>
 
-  <main id="chooser" class="chooser">
-    <div class="chooser-stars" aria-hidden="true"></div>
-    <header class="chooser-heading">
-      <span class="eyebrow">BONA WINTER FESTIVAL</span>
-      <div class="heading-ornament" aria-hidden="true"><i></i><svg><use href="#i-crown"></use></svg><i></i></div>
-      <h1>큐코의 마법 초대장</h1>
-      <p>한 번 누르면 초대가 시작됩니다.</p>
-    </header>
-    <nav class="concepts" aria-label="네 가지 초대장 시안 선택">
-      <a class="concept" href="?scene=mailbox" data-scene="mailbox">
-        <div class="concept-picture"><img data-asset="mailbox" src="assets/mailbox.jpg" alt="눈 쌓인 빨간 우편함"><span class="concept-shine"></span></div>
-        <div class="concept-caption"><span class="concept-icon"><svg><use href="#i-envelope"></use></svg></span><h2>금빛 초대장</h2><p>눈 덮인 우편함에 도착한 편지</p></div>
-      </a>
-      <a class="concept" href="?scene=globe" data-scene="globe">
-        <div class="concept-picture"><img data-asset="globe" src="assets/globe.jpg" alt="별빛이 빛나는 겨울 스노우볼"><span class="concept-shine"></span></div>
-        <div class="concept-caption"><span class="concept-icon"><svg><use href="#i-snow"></use></svg></span><h2>스노우볼의 비밀</h2><p>눈송이 너머로 펼쳐지는 작은 극장</p></div>
-      </a>
-      <a class="concept" href="?scene=book" data-scene="book">
-        <div class="concept-picture"><img data-asset="book" src="assets/book.jpg" alt="금빛 장식의 마법책"><span class="concept-shine"></span></div>
-        <div class="concept-caption"><span class="concept-icon"><svg><use href="#i-book"></use></svg></span><h2>마법책 속 무대</h2><p>책장을 넘기면 시작되는 이야기</p></div>
-      </a>
-      <a class="concept concept-new" href="?scene=starlight" data-scene="starlight" aria-label="별빛이 여는 무대 · 새로운 구성">
-        <div class="concept-picture"><img data-asset="starlight" src="assets/starlight-v10.jpg" alt="겨울 숲에 모여드는 따뜻한 별빛"><span class="concept-shine"></span><span class="new-badge">새로운 구성</span></div>
-        <div class="concept-caption"><span class="concept-icon"><svg><use href="#i-star"></use></svg></span><h2>별빛이 여는 무대</h2><p>겨울 숲의 빛이 모여 열리는 무대</p></div>
-      </a>
-    </nav>
-    <p class="chooser-note"><svg aria-hidden="true"><use href="#i-sound"></use></svg> 겨울의 작은 선물과 함께 감상해 보세요.</p>
-  </main>
-
-  <main id="experience" class="experience" hidden>
+  <main id="experience" class="experience">
     <h1 class="sr-only">큐코의 겨울예술제 초대장</h1>
     <div class="ambient" id="ambient" aria-hidden="true"></div>
     <div class="atmosphere" aria-hidden="true"></div>
@@ -63,13 +33,12 @@
     <div class="corner top-left" aria-hidden="true"></div><div class="corner top-right" aria-hidden="true"></div>
     <div class="corner bottom-left" aria-hidden="true"></div><div class="corner bottom-right" aria-hidden="true"></div>
     <nav class="toolbar" aria-label="초대장 제어">
-      <button id="home" class="icon-button" type="button" aria-label="네 가지 시안 선택으로 돌아가기"><svg aria-hidden="true"><use href="#i-home"></use></svg></button>
       <div class="toolbar-right"><button id="play-pause" class="icon-button" type="button" aria-label="초대영상 재생"><svg aria-hidden="true"><use id="play-icon" href="#i-play"></use></svg></button><button id="replay" class="icon-button" type="button" aria-label="이 초대장 처음부터 다시 보기"><svg aria-hidden="true"><use href="#i-replay"></use></svg></button><button id="mute" class="icon-button" type="button" aria-label="소리 끄기" aria-pressed="false"><svg aria-hidden="true"><use id="sound-icon" href="#i-sound"></use></svg></button></div>
     </nav>
     <div class="scene-wrap" id="scene-wrap">
       <div class="star-crown" aria-hidden="true"><span></span><svg><use href="#i-crown"></use></svg><span></span></div>
       <section class="scene-frame" id="scene-frame" aria-label="겨울예술제 초대영상">
-        <img id="scene-still" class="scene-still" alt="" src="assets/mailbox.jpg">
+        <img id="scene-still" class="scene-still" alt="" src="assets/starlight-v10.jpg">
         <video id="scene-video" class="scene-video" playsinline preload="metadata" aria-label="큐코의 초대와 겨울의 작은 선물" aria-describedby="transcript"></video>
         <div class="scene-vignette" aria-hidden="true"></div>
         <button id="start" class="start-button" type="button"><span class="start-disc"><svg aria-hidden="true"><use href="#i-play"></use></svg></span><span id="start-label">초대장 열기</span></button>
@@ -85,6 +54,6 @@
     <div id="status" class="sr-only" role="status" aria-live="polite"></div>
     <section id="transcript" class="sr-only" aria-label="큐코의 초대 음성 원문"><p>2026년 12월 19일. 보나 친구들의 잠재된 재능과 감성을 깨우는 2026 보나 겨울예술제에 초대합니다.</p><p>뮤지컬과 다양한 예술활동을 통해 한 해 동안 성장한 아이들의 빛나는 이야기를 함께 응원해 주시기 바랍니다.</p><p>보나 가족 여러분, 2027년 보나 겨울예술제에서 만나요!</p><p>2026년 12월 19일 토요일, 도봉구민회관 소강당. 1회 공연 오후 1시, 2회 공연 오후 3시 30분.</p></section>
   </main>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
