@@ -8,25 +8,66 @@
       if (node) node.textContent = message;
     };
 
-    // The printed order numbers remain unchanged when an age is selected.
+    // Session tabs and age filters preserve each program's printed order numbers.
     const filters = Array.from(document.querySelectorAll('[data-age-filter]'));
-    const rows = Array.from(document.querySelectorAll('#program-list .program-row[data-age]'));
+    const sessionTabs = Array.from(document.querySelectorAll('button[data-program-session]'));
+    const programPanels = Array.from(document.querySelectorAll('.program-panel[data-program-panel]'));
+    let selectedSession = '1';
+    let selectedAge = 'all';
+
+    function renderProgram() {
+      let shown = 0;
+      programPanels.forEach((panel) => {
+        const selected = panel.dataset.programPanel === selectedSession;
+        panel.hidden = !selected;
+        panel.querySelectorAll('.program-row[data-age]').forEach((row) => {
+          const visible = selectedAge === 'all' || row.dataset.age === selectedAge;
+          row.hidden = !visible;
+          if (selected && visible) shown += 1;
+        });
+      });
+      sessionTabs.forEach((tab) => {
+        const selected = tab.dataset.programSession === selectedSession;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.ageFilter === selectedAge)));
+      announce($('filter-summary'), selectedAge === 'all'
+        ? `${selectedSession}부 · 전체 공연 ${shown}개를 순서대로 보고 있어요.`
+        : `${selectedSession}부 · ${selectedAge}세 공연 ${shown}개를 보고 있어요. 번호는 해당 회차의 전체 공연 순서입니다.`);
+    }
+
+    function selectSession(tab, focus) {
+      if (!programPanels.some((panel) => panel.dataset.programPanel === tab.dataset.programSession)) return;
+      selectedSession = tab.dataset.programSession;
+      renderProgram();
+      if (focus) tab.focus();
+    }
+
+    sessionTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectSession(tab, false));
+      tab.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        let next;
+        if (event.key === 'ArrowLeft') next = (index - 1 + sessionTabs.length) % sessionTabs.length;
+        else if (event.key === 'ArrowRight') next = (index + 1) % sessionTabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = sessionTabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectSession(sessionTabs[next], true);
+      });
+    });
+
     filters.forEach((button) => {
       button.addEventListener('click', () => {
         const age = button.dataset.ageFilter;
         if (!['all', '5', '6', '7'].includes(age)) return;
-        let shown = 0;
-        rows.forEach((row) => {
-          const visible = age === 'all' || row.dataset.age === age;
-          row.hidden = !visible;
-          if (visible) shown += 1;
-        });
-        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        announce($('filter-summary'), age === 'all'
-          ? `전체 공연 ${shown}개를 순서대로 보고 있어요.`
-          : `${age}세 공연 ${shown}개를 보고 있어요. 번호는 전체 공연 순서입니다.`);
+        selectedAge = age;
+        renderProgram();
       });
     });
+    if (programPanels.length) renderProgram();
 
     async function copyText(text) {
       if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
