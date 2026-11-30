@@ -1,9 +1,9 @@
 {
   "films": {
-    "mailbox": "assets/invitation-mailbox-v09.mp4",
-    "globe": "assets/invitation-globe-v09.mp4",
-    "book": "assets/invitation-book-v09.mp4",
-    "starlight": "assets/invitation-starlight-v10.mp4"
+    "mailbox": "assets/invitation-mailbox-v11.mp4",
+    "globe": "assets/invitation-globe-v11.mp4",
+    "book": "assets/invitation-book-v11.mp4",
+    "starlight": "assets/invitation-starlight-v11.mp4"
   },
   "captions": [
     {
@@ -52,15 +52,16 @@
     },
     {
       "start": 26.5,
-      "end": 31.4,
+      "end": 33.1,
       "kind": "closing",
       "lines": [
         "보나 가족 여러분,",
-        "우리 무대에서 만나요!"
+        "2027년 보나 겨울예술제에서",
+        "만나요!"
       ]
     },
     {
-      "start": 31.4,
+      "start": 33.1,
       "end": 43.6,
       "kind": "event",
       "lines": [
@@ -76,7 +77,7 @@
     "mix": "큐코 목소리와 효과음 유지, 대사 구간 음악 감쇠, 마지막 페이드아웃",
     "source": "사용자 제공 음원"
   },
-  "version": "v10",
+  "version": "v11",
   "new_concept": {
     "key": "starlight",
     "title": "별빛이 여는 무대",
@@ -88,6 +89,7 @@
     "book": "assets/book.jpg",
     "starlight": "assets/starlight-v10.jpg",
     "starlightEnding": "assets/starlight-ending-v10.jpg",
-    "theatre": "assets/theatre.jpg"
+    "theatre": "assets/theatre.jpg",
+    "endingWave": "assets/ending-wave-v11.jpg"
   }
 }

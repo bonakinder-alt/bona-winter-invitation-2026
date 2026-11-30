@@ -1,19 +1,19 @@
-/* BONA winter invitation v10: four concepts, one user gesture, one continuous MP4.
+/* BONA winter invitation v11: four concepts, one user gesture, one continuous MP4.
    Voice, Winter Gift song and sound effects are mixed into each film. No separate audio.
    Optional manifest overrides: images, films, captions:[{start,end,kind,lines}]. */
 (() => {
   'use strict';
   const DEFAULTS = {
-    images:{mailbox:'assets/mailbox.jpg',globe:'assets/globe.jpg',book:'assets/book.jpg',starlight:'assets/starlight-v10.jpg',starlightEnding:'assets/starlight-ending-v10.jpg',theatre:'assets/theatre.jpg'},
-    films:{mailbox:'assets/invitation-mailbox-v09.mp4',globe:'assets/invitation-globe-v09.mp4',book:'assets/invitation-book-v09.mp4',starlight:'assets/invitation-starlight-v10.mp4'},
+    images:{mailbox:'assets/mailbox.jpg',globe:'assets/globe.jpg',book:'assets/book.jpg',starlight:'assets/starlight-v10.jpg',starlightEnding:'assets/starlight-ending-v10.jpg',theatre:'assets/theatre.jpg',endingWave:'assets/ending-wave-v11.jpg'},
+    films:{mailbox:'assets/invitation-mailbox-v11.mp4',globe:'assets/invitation-globe-v11.mp4',book:'assets/invitation-book-v11.mp4',starlight:'assets/invitation-starlight-v11.mp4'},
     captions:[
       {start:0,end:5.55,kind:'date',lines:['2026년 12월 19일, 토요일']},
       {start:5.55,end:9.0,kind:'body',lines:['보나 친구들의 잠재된','재능과 감성을 깨우는']},
       {start:9.0,end:14.95,kind:'title',lines:['2026 보나 겨울예술제에','초대합니다']},
       {start:14.95,end:20.75,kind:'body',lines:['뮤지컬과 다양한 예술활동을 통해','한 해 동안 성장한']},
       {start:20.75,end:26.5,kind:'body',lines:['아이들의 빛나는 이야기를','함께 응원해 주시기 바랍니다']},
-      {start:26.5,end:31.4,kind:'greeting',lines:['보나 가족 여러분,','우리 무대에서 만나요!']},
-      {start:31.4,end:Infinity,kind:'event',lines:['2026 보나 겨울예술제','2026년 12월 19일 토요일','도봉구민회관 소강당','1회 13:00 · 2회 15:30']}
+      {start:26.5,end:33.1,kind:'greeting',lines:['보나 가족 여러분,','2027년 보나 겨울예술제에서','만나요!']},
+      {start:33.1,end:Infinity,kind:'event',lines:['2026 보나 겨울예술제','2026년 12월 19일 토요일','도봉구민회관 소강당','1회 13:00 · 2회 15:30']}
     ]
   };
   let assets={...DEFAULTS,images:{...DEFAULTS.images},films:{...DEFAULTS.films}};
@@ -69,7 +69,7 @@
   els.video.addEventListener('seeked',()=>{if(current)updateTimeline();});
   els.video.addEventListener('waiting',stallWatch);els.video.addEventListener('stalled',stallWatch);
   els.video.addEventListener('pause',()=>{if(current&&!els.video.ended&&phase==='playing'){clearWatchdog();setPhase('paused');}});
-  els.video.addEventListener('ended',()=>{if(!current)return;clearWatchdog();resumeAfterVisibility=false;setPhase('ended');els.start.hidden=true;els.experience.classList.add('completed');setStill(current==='starlight'?'starlightEnding':'theatre');els.frame.classList.remove('is-video');updateTimeline(true);announce('초대영상이 끝났습니다. 다시 보기 버튼으로 처음부터 감상할 수 있습니다.');});
+  els.video.addEventListener('ended',()=>{if(!current)return;clearWatchdog();resumeAfterVisibility=false;setPhase('ended');els.start.hidden=true;els.experience.classList.add('completed');setStill('endingWave');els.frame.classList.remove('is-video');updateTimeline(true);announce('초대영상이 끝났습니다. 다시 보기 버튼으로 처음부터 감상할 수 있습니다.');});
   els.video.addEventListener('error',()=>{if(current&&els.video.getAttribute('src'))playbackFailure(els.video.error,generation,playAttempt);});
   addEventListener('popstate',()=>route(new URLSearchParams(location.search).get('scene'),{push:false}));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){resumeAfterVisibility=!!(current&&!els.video.paused&&!els.video.ended);if(resumeAfterVisibility){playAttempt++;clearWatchdog();els.video.pause();setPhase('paused');}}else if(resumeAfterVisibility&&current&&!els.video.ended){resumeAfterVisibility=false;requestPlay();}});
@@ -77,7 +77,7 @@
   function resizeSnow(){const dpr=Math.min(devicePixelRatio||1,2);snowWidth=innerWidth;snowHeight=innerHeight;canvas.width=snowWidth*dpr;canvas.height=snowHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(62,Math.floor(snowWidth/14)+22)},()=>({x:Math.random()*snowWidth,y:Math.random()*snowHeight,r:.6+Math.random()*1.5,speed:8+Math.random()*16,phase:Math.random()*6.28}));}
   function snow(t){requestAnimationFrame(snow);const delta=Math.min((t-lastFrame)/1000,.05);lastFrame=t;if(!current||document.hidden||reduceMotion.matches)return;ctx.clearRect(0,0,snowWidth,snowHeight);ctx.fillStyle='#fff2d9';for(const f of flakes){f.y+=f.speed*delta;f.x+=Math.sin(t/2400+f.phase)*5*delta;if(f.y>snowHeight+4){f.y=-4;f.x=Math.random()*snowWidth;}ctx.globalAlpha=.2+f.r*.18;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
   addEventListener('resize',resizeSnow);resizeSnow();requestAnimationFrame(snow);
-  fetch('assets/manifest.json').then(r=>r.ok?r.json():null).then(manifest=>{if(!manifest)return;const validCaptions=Array.isArray(manifest.captions)&&manifest.captions.length&&manifest.captions.every(c=>Number.isFinite(c.start)&&(Array.isArray(c.lines)||typeof c.text==='string'));assets={...DEFAULTS,images:{...DEFAULTS.images,...manifest.images},films:{...DEFAULTS.films,...manifest.films},captions:validCaptions?manifest.captions:DEFAULTS.captions};document.querySelectorAll('[data-asset]').forEach(img=>img.src=assets.images[img.dataset.asset]);captionIndex=-1;if(current){if(!hasStarted&&phase==='idle'){setStill(current);els.video.poster=assets.images[current];els.video.src=assets.films[current];}updateTimeline(phase==='ended');}}).catch(()=>{});
+  fetch('assets/manifest.json?v=11').then(r=>r.ok?r.json():null).then(manifest=>{if(!manifest)return;const validCaptions=Array.isArray(manifest.captions)&&manifest.captions.length&&manifest.captions.every(c=>Number.isFinite(c.start)&&(Array.isArray(c.lines)||typeof c.text==='string'));assets={...DEFAULTS,images:{...DEFAULTS.images,...manifest.images},films:{...DEFAULTS.films,...manifest.films},captions:validCaptions?manifest.captions:DEFAULTS.captions};document.querySelectorAll('[data-asset]').forEach(img=>img.src=assets.images[img.dataset.asset]);captionIndex=-1;if(current){if(!hasStarted&&phase==='idle'){setStill(current);els.video.poster=assets.images[current];els.video.src=assets.films[current];}updateTimeline(phase==='ended');}}).catch(()=>{});
   route(new URLSearchParams(location.search).get('scene'),{push:false});
   window.BonaInvitation={get state(){return {scene:current,phase,muted,hasStarted,currentTime:els.video.currentTime,duration:duration()};},get assets(){return assets;}};
 })();
