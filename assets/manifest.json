@@ -1,0 +1,93 @@
+{
+  "films": {
+    "mailbox": "assets/invitation-mailbox-v09.mp4",
+    "globe": "assets/invitation-globe-v09.mp4",
+    "book": "assets/invitation-book-v09.mp4",
+    "starlight": "assets/invitation-starlight-v10.mp4"
+  },
+  "captions": [
+    {
+      "start": 0,
+      "end": 5.55,
+      "kind": "date",
+      "lines": [
+        "2026년 12월 19일, 토요일"
+      ]
+    },
+    {
+      "start": 5.55,
+      "end": 9,
+      "kind": "body",
+      "lines": [
+        "보나 친구들의 잠재된 재능과",
+        "감성을 깨우는"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 14.95,
+      "kind": "title",
+      "lines": [
+        "2026 보나 겨울예술제에",
+        "초대합니다"
+      ]
+    },
+    {
+      "start": 14.95,
+      "end": 20.75,
+      "kind": "body",
+      "lines": [
+        "뮤지컬과 다양한 예술활동을 통해",
+        "한 해 동안 성장한"
+      ]
+    },
+    {
+      "start": 20.75,
+      "end": 26.5,
+      "kind": "body",
+      "lines": [
+        "아이들의 빛나는 이야기를",
+        "함께 응원해 주시기 바랍니다"
+      ]
+    },
+    {
+      "start": 26.5,
+      "end": 31.4,
+      "kind": "closing",
+      "lines": [
+        "보나 가족 여러분,",
+        "우리 무대에서 만나요!"
+      ]
+    },
+    {
+      "start": 31.4,
+      "end": 43.6,
+      "kind": "event",
+      "lines": [
+        "2026 보나 겨울예술제",
+        "2026년 12월 19일 (토)",
+        "도봉구민회관 소강당",
+        "1회 13:00 · 2회 15:30"
+      ]
+    }
+  ],
+  "music": {
+    "title": "겨울의 작은 선물",
+    "mix": "큐코 목소리와 효과음 유지, 대사 구간 음악 감쇠, 마지막 페이드아웃",
+    "source": "사용자 제공 음원"
+  },
+  "version": "v10",
+  "new_concept": {
+    "key": "starlight",
+    "title": "별빛이 여는 무대",
+    "story": "겨울 숲의 빛이 모여 아이들의 무대를 엽니다."
+  },
+  "images": {
+    "mailbox": "assets/mailbox.jpg",
+    "globe": "assets/globe.jpg",
+    "book": "assets/book.jpg",
+    "starlight": "assets/starlight-v10.jpg",
+    "starlightEnding": "assets/starlight-ending-v10.jpg",
+    "theatre": "assets/theatre.jpg"
+  }
+}
