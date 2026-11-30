@@ -31,13 +31,6 @@
     const video = $('invitation-video');
     const watch = $('watch-invitation');
     const filmStatus = $('film-status');
-    const filmSelector = $('film-selector');
-    const films = {
-      starlight: { title: '별빛이 여는 무대', file: 'invitation-starlight-v11.mp4', poster: 'starlight-v10.jpg' },
-      mailbox: { title: '금빛 초대장', file: 'invitation-mailbox-v11.mp4', poster: 'mailbox.jpg' },
-      globe: { title: '스노우볼의 비밀', file: 'invitation-globe-v11.mp4', poster: 'globe.jpg' },
-      book: { title: '마법책 속 무대', file: 'invitation-book-v11.mp4', poster: 'book.jpg' }
-    };
     let playAttempt = 0;
     let chorusFrame = null;
 
@@ -85,23 +78,6 @@
         announce(filmStatus, '영상을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 재생해 주세요.');
       });
 
-      if (filmSelector) filmSelector.addEventListener('change', () => {
-        const film = films[filmSelector.value];
-        if (!film) return;
-        playAttempt += 1;
-        video.pause();
-        video.poster = `assets/${film.poster}`;
-        video.src = `assets/${film.file}`;
-        video.load();
-        if (watch) {
-          watch.hidden = false;
-          watch.disabled = false;
-        }
-        announce($('film-title'), film.title);
-        const filmLink = $('open-film-link');
-        if (filmLink) filmLink.href = `./?scene=${filmSelector.value}`;
-        announce(filmStatus, `${film.title} 초대장입니다. 재생 버튼을 눌러 주세요.`);
-      });
     }
 
     const youtubeButton = $('youtube-load');
