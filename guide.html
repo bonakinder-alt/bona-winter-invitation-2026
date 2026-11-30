@@ -12,10 +12,12 @@
   <meta property="og:url" content="https://bonakinder-alt.github.io/bona-winter-invitation-2026/guide.html">
   <meta property="og:locale" content="ko_KR">
   <title>보나 겨울예술제 · 꿈이 무대가 되는 순간</title>
-  <link rel="stylesheet" href="guide.css?v=20261130-type">
-  <script src="guide.js?v=11-single" defer></script>
+  <link rel="stylesheet" href="guide.css?v=letter-1">
+  <script src="guide.js?v=letter-1" defer></script>
+  <script src="guide-song.js?v=letter-1" defer></script>
+  <script src="guide-media.js?v=letter-1" defer></script>
 </head>
-<body>
+<body class="letter-closed">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="star" viewBox="0 0 24 24"><path d="m12 1 2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5Z" fill="currentColor" stroke="none"/></symbol>
@@ -30,12 +32,40 @@
     <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
   </defs></svg>
 
+
+  <section class="letter-gate" id="letter-gate" aria-labelledby="letter-title">
+    <div class="gate-glow" aria-hidden="true"></div>
+    <div class="gate-snow" aria-hidden="true"></div>
+    <div class="gate-content">
+      <div class="gate-brand"><svg aria-hidden="true"><use href="#star"/></svg><span>청남학원부속 보나유치원</span></div>
+      <p class="gate-eyebrow">A LETTER FOR YOU</p>
+      <h1 id="letter-title">보나 가족에게<br><em>초대장이 도착했어요.</em></h1>
+      <p class="gate-description">아이들의 꿈이 빛나는 무대로 초대합니다.</p>
+      <button class="letter-open-button" id="open-letter" type="button" aria-label="초대장을 열고 영상 보기">
+        <span class="envelope-art" aria-hidden="true">
+          <span class="envelope-shadow"></span>
+          <span class="envelope-back"></span>
+          <span class="letter-card"><span class="letter-card-rule"></span><span class="letter-card-kicker">꿈이 무대가 되는 순간</span><svg><use href="#star"/></svg><strong>보나 겨울예술제</strong><span class="letter-card-date">2026. 12. 19.</span><span class="letter-card-sign">사랑하는 보나 가족에게</span></span>
+          <span class="envelope-side envelope-left"></span><span class="envelope-side envelope-right"></span><span class="envelope-bottom"></span><span class="envelope-flap"></span>
+          <span class="envelope-seal"><span>B</span></span>
+          <span class="envelope-address">TO. OUR BONA FAMILY</span>
+        </span>
+        <span class="open-caption"><strong>편지 열기</strong><span>누르면 초대 영상이 시작됩니다.</span></span>
+      </button>
+      <p class="gate-footnote">당신을 위해 준비한 특별한 초대장</p>
+      <p id="gate-status" class="sr-only" role="status"></p>
+    </div>
+  </section>
+  <audio id="background-music" src="assets/winter-gift.mp3" loop preload="none" aria-hidden="true"></audio>
+  <noscript><style>.letter-gate{display:none!important}body.letter-closed{overflow:auto!important}.letter-closed #page-content{visibility:visible!important;opacity:1!important}</style></noscript>
+  <div id="page-content">
   <header class="site-header">
     <a class="brand" href="#top" aria-label="보나 겨울예술제 처음으로"><svg aria-hidden="true"><use href="#star"/></svg><span>보나유치원<small>청남학원부속</small></span></a>
     <nav class="desktop-nav" aria-label="주요 안내">
       <a href="#invite" data-section-link>초대의 글</a><a href="#program" data-section-link>공연 순서</a><a href="#chorus" data-section-link>함께 부를 노래</a><a href="#directions" data-section-link>오시는 길</a>
     </nav>
     <a class="header-date" href="#event">12.19 <span>SAT</span></a>
+    <div id="music-dock" class="music-dock" hidden><button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status"><span class="music-indicator" aria-hidden="true"><i></i><i></i><i></i></span><span id="music-label">배경음악 켜기</span></button><span id="music-status" class="music-status" role="status"></span></div>
   </header>
 
   <main id="main">
@@ -75,8 +105,8 @@
         </div>
       </div>
       <div class="section-wrap film-layout" id="film">
-        <div class="film-copy"><p class="section-kicker">A SPECIAL INVITATION</p><h2>별빛을 따라,<br>우리 무대에서 만나요.</h2><p>큐코가 전하는 특별한 초대.<br>소리를 켜고 함께 감상해 주세요.</p><a id="open-film-link" class="subtle-link" href="assets/invitation-starlight-v13.mp4" target="_blank" rel="noopener noreferrer">초대 영상 크게 보기</a></div>
-        <figure class="film-card"><div class="film-screen"><video id="invitation-video" controls playsinline preload="none" poster="assets/starlight-v10.jpg" src="assets/invitation-starlight-v13.mp4" aria-label="보나 겨울예술제 초대 영상"><track kind="captions" srclang="ko" label="한국어" src="invitation-ko.vtt?v=11" default>사용 중인 브라우저에서 영상을 재생할 수 없습니다. 아래의 초대 영상 크게 보기를 눌러 주세요.</video><button type="button" id="watch-invitation" class="film-play" aria-label="초대 영상 재생"><span><svg aria-hidden="true"><use href="#play"/></svg></span></button></div><figcaption><span id="film-title">별빛이 여는 무대</span><span>큐코의 마법 초대장</span></figcaption><p id="film-status" role="status" class="media-status"></p></figure>
+        <div class="film-copy"><p class="section-kicker">A SPECIAL INVITATION</p><h2>별빛을 따라, <br>우리 무대에서 만나요.</h2><p>큐코가 전하는 특별한 초대. <br>소리를 켜고 함께 감상해 주세요.</p><a id="open-film-link" class="subtle-link" href="assets/invitation-starlight-v13.mp4" target="_blank" rel="noopener noreferrer">초대 영상 크게 보기</a></div>
+        <figure class="film-card"><div class="film-screen"><video id="invitation-video" controls playsinline preload="none" poster="assets/starlight-v10.jpg" src="assets/invitation-starlight-v13.mp4" aria-label="보나 겨울예술제 초대 영상"><track kind="captions" srclang="ko" label="한국어" src="invitation-ko.vtt?v=11" default>사용 중인 브라우저에서 영상을 재생할 수 없습니다. 아래의 초대 영상 크게 보기를 눌러 주세요.</video><button type="button" id="watch-invitation" class="film-play" aria-label="초대 영상 재생"><span><svg aria-hidden="true"><use href="#play"/></svg></span></button></div><figcaption><span id="film-title" tabindex="-1">별빛이 여는 무대</span><span>큐코의 마법 초대장</span></figcaption><p id="film-status" role="status" class="media-status"></p></figure>
       </div>
     </section>
 
@@ -100,15 +130,35 @@
           <li class="program-row" data-age="7"><span class="program-number" aria-label="12번째">12</span><span class="age age-seven">7세</span><div class="performance"><span class="genre">케이팝 댄스</span><h3>캐치캐치 / 뱅뱅뱅</h3></div><svg class="row-star" aria-hidden="true"><use href="#star"/></svg></li>
         </ol>
         <div class="finale-program"><div class="finale-heading"><svg aria-hidden="true"><use href="#star"/></svg><p>FINALE<span>피날레 합창</span></p><svg aria-hidden="true"><use href="#star"/></svg></div><div class="finale-songs"><p><span>5세</span><strong>O Christmas Tree</strong></p><p><span>6세</span><strong>We Wish You<br class="desktop-only"> A Merry Christmas</strong></p><p><span>7세</span><strong>Silent Night</strong></p></div></div>
-        <a class="chorus-nudge" href="#chorus"><svg aria-hidden="true"><use href="#note"/></svg><span>마지막에는 학부모님도 함께 노래해요.<strong>전체 합창 연습 영상 보기</strong></span></a>
+        <a class="chorus-nudge" href="#chorus"><svg aria-hidden="true"><use href="#note"/></svg><span>마지막에는 학부모님도 함께 노래해요.<strong>전체 합창 영상과 가사 보기</strong></span></a>
       </div>
     </section>
 
     <section class="chorus-section" id="chorus" aria-labelledby="chorus-title">
       <div class="section-wrap"><header class="section-heading"><p class="section-kicker">ONE STAGE, ALL OUR VOICES</p><div class="chorus-ornament" aria-hidden="true"><svg><use href="#note"/></svg></div><h2 id="chorus-title">마지막 무대는,<br><em>우리 모두 함께.</em></h2><p>공연의 마지막에는 어린이와 학부모님이<br class="mobile-only"> 함께 전체 합창을 부릅니다.<br>가족의 목소리로 따뜻한 마지막 무대를 완성해 주세요.</p></header>
-        <div class="practice-reminder"><span>보나 가족의 작은 약속</span><strong>학부모님도 아이와 함께<br class="mobile-only"> 꼭 미리 연습해 주세요.</strong></div>
-        <div class="youtube-shell"><div id="youtube-mount" class="youtube-mount"><div class="music-lines" aria-hidden="true"></div><button id="youtube-load" type="button" class="youtube-load"><span class="youtube-play"><svg aria-hidden="true"><use href="#play"/></svg></span><strong>꿈꾸는 아이들</strong><span>보나유치원 원가 · 전체 합창 연습</span></button></div></div>
-        <div class="youtube-caption"><p>보나유치원 원가 〈꿈꾸는 아이들〉<br>아이와 눈을 맞추며 한 소절씩 함께 불러 보세요.</p><a class="button button-outline" href="https://youtu.be/eFIn9x7eCEw?si=V2R9nNfZtcGI4ElS" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#play"/></svg>YouTube에서 열기</a></div>
+        <div class="practice-reminder"><span>보나 가족의 작은 약속</span><strong>학부모님도 함께 연습해 주세요.</strong></div>
+
+        <div class="chorus-video-heading"><span>보나유치원 원가</span><h3>꿈꾸는 어린이</h3><p>아래 영상의 재생 버튼을 눌러 함께 불러 보세요.</p></div>
+        <div class="youtube-shell"><div id="youtube-mount" class="youtube-mount"><iframe id="chorus-player" class="youtube-frame" title="보나유치원 원가 꿈꾸는 어린이 전체 합창 영상" src="https://www.youtube-nocookie.com/embed/eFIn9x7eCEw?enablejsapi=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
+        <p class="chorus-video-note">영상의 재생 버튼을 누르면 이 페이지에서 감상할 수 있어요.</p>
+        <details class="lyrics-card" id="lyrics-section" open>
+          <summary><svg aria-hidden="true"><use href="#note"/></svg><span>가사 함께 보기</span><span class="lyrics-chevron" aria-hidden="true"></span></summary>
+          <div class="lyrics-content">
+            <header class="lyrics-heading"><span>보나유치원 원가</span><h3>꿈꾸는 어린이</h3><div aria-hidden="true">✦</div></header>
+            <div class="chorus-audio-card"><p><svg aria-hidden="true"><use href="#note"/></svg>음원으로 함께 부르기</p><audio id="chorus-audio" controls preload="metadata" data-parts="assets/bona-song-parts.json" aria-label="보나유치원 원가 꿈꾸는 어린이 음원">이 브라우저에서 음원을 재생할 수 없습니다.</audio><span id="song-load-status" role="status">음원을 준비하고 있어요.</span><button id="song-retry" type="button" class="subtle-link" hidden>음원 다시 불러오기</button></div>
+            <div class="lyrics-verses">
+              <p>작은 씨앗 하나가<br>햇살 품고 자라듯<br>우리 마음속에도<br>예쁜 꿈이 자라요</p>
+              <p>아름다운 꿈 꾸며<br>사랑하는 우리들<br>서로의 손을 잡고<br>친구가 되어 가요</p>
+              <div class="lyrics-part"><span>후렴</span></div>
+              <p>마음 모아 꿈을 키워요<br>소리 모아 노래해요<br>너와 나의 꿈이 자라는<br><strong>우린 보나 어린이</strong></p>
+              <p>사랑 모아 마음 나눠요<br>손을 모아 약속해요<br>하늘 높이 자라는<br><strong>우린 보나 어린이</strong></p>
+              <div class="lyrics-part"><span>반복</span></div>
+              <p>마음 모아 꿈을 키워요<br>소리 모아 노래해요<br>너와 나의 꿈이 자라는<br><strong>우린 보나 어린이</strong></p>
+              <p>사랑 모아 마음 나눠요<br>손을 모아 약속해요<br>하늘 높이 자라는<br><strong>우린 보나 어린이</strong></p>
+            </div>
+          </div>
+        </details>
+        <p class="chorus-fallback">영상이 보이지 않을 때 <a href="https://youtu.be/eFIn9x7eCEw?si=V2R9nNfZtcGI4ElS" target="_blank" rel="noopener noreferrer">YouTube에서 열기</a></p>
       </div>
     </section>
 
@@ -123,5 +173,7 @@
     <footer class="site-footer"><div class="footer-stars" aria-hidden="true">✦ <span>✧</span> ✦</div><p class="footer-message">아이들이 빛나는 순간,<br>함께해 주셔서 감사합니다.</p><p>2027년에도 빛을 발하는 한 해가 되기를<br>축복하는 마음을 담았습니다.</p><button class="button button-outline" id="share-page" type="button"><svg aria-hidden="true"><use href="#share"/></svg>초대장 공유하기</button><p id="share-status" role="status" class="action-status"></p><div class="footer-brand">청남학원부속 <strong>보나유치원</strong></div><p class="footer-copyright">2026 BONA WINTER ARTS FESTIVAL</p></footer>
   </main>
   <nav class="mobile-nav" aria-label="바로가기"><a href="#invite" data-section-link><svg aria-hidden="true"><use href="#envelope"/></svg><span>초대의 글</span></a><a href="#program" data-section-link><svg aria-hidden="true"><use href="#list"/></svg><span>공연 순서</span></a><a href="#chorus" data-section-link><svg aria-hidden="true"><use href="#note"/></svg><span>합창 연습</span></a><a href="#directions" data-section-link><svg aria-hidden="true"><use href="#pin"/></svg><span>오시는 길</span></a></nav>
+  </div>
 </body>
 </html>
+

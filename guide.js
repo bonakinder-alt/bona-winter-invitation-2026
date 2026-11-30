@@ -28,97 +28,6 @@
       });
     });
 
-    const video = $('invitation-video');
-    const watch = $('watch-invitation');
-    const filmStatus = $('film-status');
-    let playAttempt = 0;
-    let chorusFrame = null;
-
-    function pauseChorus() {
-      if (!chorusFrame || !chorusFrame.contentWindow) return;
-      chorusFrame.contentWindow.postMessage(JSON.stringify({
-        event: 'command', func: 'pauseVideo', args: []
-      }), 'https://www.youtube-nocookie.com');
-    }
-
-    if (video) {
-      if (watch) watch.addEventListener('click', async () => {
-        const attempt = ++playAttempt;
-        watch.disabled = true;
-        announce(filmStatus, '초대 영상을 불러오고 있어요.');
-        pauseChorus();
-        try {
-          if (video.error) video.load();
-          if (video.ended) video.currentTime = 0;
-          await video.play();
-        } catch (error) {
-          if (attempt !== playAttempt) return;
-          watch.hidden = false;
-          announce(filmStatus, error && error.name === 'NotAllowedError'
-            ? '영상의 재생 버튼을 한 번 더 눌러 주세요.'
-            : '영상을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 재생해 주세요.');
-        } finally {
-          if (attempt === playAttempt) watch.disabled = false;
-        }
-      });
-
-      video.addEventListener('playing', () => {
-        if (watch) {
-          watch.hidden = true;
-          watch.disabled = false;
-        }
-        pauseChorus();
-        announce(filmStatus, '');
-      });
-      video.addEventListener('error', () => {
-        if (watch) {
-          watch.hidden = false;
-          watch.disabled = false;
-        }
-        announce(filmStatus, '영상을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 재생해 주세요.');
-      });
-
-    }
-
-    const youtubeButton = $('youtube-load');
-    const youtubeMount = $('youtube-mount');
-    if (youtubeButton && youtubeMount) youtubeButton.addEventListener('click', () => {
-      if (chorusFrame) return;
-      if (video) {
-        playAttempt += 1;
-        video.pause();
-        if (watch) watch.disabled = false;
-      }
-      const source = new URL('https://www.youtube-nocookie.com/embed/eFIn9x7eCEw');
-      source.searchParams.set('autoplay', '1');
-      source.searchParams.set('playsinline', '1');
-      source.searchParams.set('rel', '0');
-      source.searchParams.set('enablejsapi', '1');
-      if (/^https?:$/.test(location.protocol)) source.searchParams.set('origin', location.origin);
-      const frame = document.createElement('iframe');
-      frame.src = source.href;
-      frame.title = '전체 합창 연습 영상';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.className = 'youtube-frame';
-      frame.style.cssText = 'display:block;width:100%;height:100%;border:0;';
-      chorusFrame = frame;
-      youtubeMount.replaceChildren(frame);
-      // The always-visible YouTube link outside this mount remains a fallback.
-      frame.focus();
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) return;
-      if (video) {
-        playAttempt += 1;
-        video.pause();
-        if (watch) watch.disabled = false;
-      }
-      pauseChorus();
-    });
-
     async function copyText(text) {
       if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
         try {
@@ -221,4 +130,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
 
